@@ -28,6 +28,8 @@ The agent reads the `Microsoft-Windows-Sysmon/Operational` event channel.
 The first version of the PowerShell rule matched only `-e`, `-ec`, `-enc` and `-encodedcommand`. PowerShell also accepts other shortened forms, and `-enco` got past the rule. I added the shortened forms and confirmed a finding on retest.
 
 - [Rule before](evidence/detections/13-encoded-rule-v1.png)
+- [`-enco` event before the fix](evidence/detections/27-enco-event-before-fix.png)
+- [Findings for the test string](evidence/detections/21-encoded-findings.png): none for that run, only the `-EncodedCommand` test at 15:02 and the retest at 15:09
 - [Rule after](evidence/detections/17-encoded-rule-v2.png)
 - [Finding after the fix](evidence/detections/16-enco-finding-after-fix.png)
 
