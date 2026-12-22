@@ -1,0 +1,39 @@
+logsource:
+  product: prisha-soc-lab
+level: medium
+status: experimental
+detection:
+  condition: selection
+  selection:
+    process.name: powershell.exe
+    process.command_line|contains:
+      - ' -e '
+      - ' -ec '
+      - ' -en '
+      - ' -enc '
+      - ' -enco '
+      - ' -encod '
+      - ' -encode '
+      - ' -encoded '
+      - ' -encodedc '
+      - ' -encodedco '
+      - ' -encodedcom '
+      - ' -encodedcomm '
+      - ' -encodedcomma '
+      - ' -encodedcomman '
+      - ' -encodedcommand '
+      - ' -EncodedCommand '
+metadata:
+  title: LAB - Encoded PowerShell command
+  author: Prix
+mitre:
+  tactic:
+    id:
+      - TA0002
+    name:
+      - Execution
+  technique:
+    id:
+      - T1059.001
+    name:
+      - PowerShell

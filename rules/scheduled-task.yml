@@ -1,0 +1,26 @@
+logsource:
+  product: prisha-soc-lab
+level: medium
+status: experimental
+detection:
+  condition: selection
+  selection:
+    process.name: schtasks.exe
+    process.command_line|contains:
+      - ' /create '
+      - ' /Create '
+      - ' /CREATE '
+metadata:
+  title: LAB - Scheduled task created
+  author: Prix
+mitre:
+  tactic:
+    id:
+      - TA0003
+    name:
+      - Persistence
+  technique:
+    id:
+      - T1053.005
+    name:
+      - Scheduled Task

@@ -1,0 +1,12 @@
+logsource:
+  product: prisha-soc-lab
+level: low
+status: experimental
+detection:
+  condition: selection
+  selection:
+    process.name: powershell.exe
+    process.command_line|contains: 'SOC_LAB_TEST_2026'
+metadata:
+  title: LAB - PowerShell test marker
+  author: Prix
